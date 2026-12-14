@@ -14,6 +14,7 @@ const sectionTitles = {
     SystemArchitecture: "システム構成",
     gallery: "ギャラリー",
     gamedesign:"ゲームデザインについて",
+    uidesign:"UI/UX・ゲーミフィケーション設計",
     moviedesign:"制作工程",
     arasuji:"あらすじ"
 };
@@ -809,5 +810,74 @@ void mouseCV(int event, int x, int y, int flg, void *param)//マウスが押さ�
             ]
         },
         link: "work.html?id=project-10"
+    },
+
+    // LIT DEVLOG.
+    {
+        id: "project-11",
+        title: "LIT DEVLOG.",
+        shortDescription: "2秒投稿×班対抗キャラ育成で開発継続を促すスクール向けWebアプリ",
+        tags: ["Webアプリ", "PWA", "個人開発"],
+        date: "2026.12",
+        client: "自主制作 / スクール導入",
+        thumbnail: "assets/works/11/key.png",
+        content: {
+            gallery: [
+                "assets/works/11/gallery_01.png",
+                "assets/works/11/gallery_02.png",
+                "assets/works/11/gallery_03.png",
+                "assets/works/11/gallery_04.png"
+            ],
+
+            overview: {
+                catchphrase: "日々の開発進捗を「2秒投稿 × 班対抗キャラ育成」で継続に変えるスクール向けWebアプリ",
+                description: "Life is Tech! School の生徒が冬休み期間中も継続して開発に取り組めるよう、企画・UI/UXデザイン・実装・本番運用まで個人で一貫制作した PWA 対応 Web アプリです。<br>画像1枚必須・Cmd+V 即貼り付け・クライアント側 WebP 圧縮による軽量な投稿体験と、SetLog 風カレンダーによる成長可視化、6班オリジナル 24×24 ドット絵キャラクター育成や寿司打チャレンジ、全17種シークレット実績といったゲーミフィケーションを融合しました。"
+            },
+
+            techStack: [
+                { category: "使用言語・フレームワーク", details: "TypeScript、Next.js 16（App Router）、PWA" },
+                { category: "バックエンド・インフラ", details: "Supabase（PostgreSQL / Auth / Storage / RLS）、Vercel" },
+                { category: "クライアント処理・描画", details: "クライアント側 WebP 自動圧縮（WebWorker / Canvas フォールバック）、24×24 ドット絵 SVG" },
+                { category: "制作期間・役割", details: "約1ヶ月・個人開発（企画、UI/UX、フロントエンド、バックエンド、DB設計、ドット絵制作）" }
+            ],
+
+            achievements: [
+                "2026年冬休み Life is Tech! School 向け実践導入・Vercel 本番運用",
+                "自動テスト 38件（21スイート）通過・TypeScript 型エラー 0件で安定リリース"
+            ],
+
+            background: [
+                "スクールでの対面開発と異なり、冬休みなどの自宅学習では周囲に仲間がおらず最初の一歩が出にくいことや、数日空くと学習から離脱しやすいことが課題でした。また、日々の制作過程が散逸し、後から自分の成長を振り返りにくい点も課題として捉えました。",
+                "そこで「投稿ハードルの極小化（画像1枚・2秒投稿）」「成長の視覚的フィードバック（カレンダー・ギャラリー）」「班対抗とキャラクター育成による継続モチベーション」の3軸を掲げ、15〜30人規模のスクールで無料枠（Supabase Free / Vercel Hobby）のまま安定稼働する Web アプリを構築しました。"
+            ],
+
+            uidesign: [
+                "**2秒投稿と SetLog 風カレンダーによる継続体験**",
+                "ひとことメモを任意とし、PC からの Cmd+V / Ctrl+V スクショ即貼り付けやスマホカメラ撮影だけで投稿が完了する UX を設計しました。個人ページ（MY LOG）では月間カレンダーの日付枠に投稿サムネイルが埋まり、期間終了時に自分の積み上げを一目で振り返ることができます。",
+                "**6班ドット絵キャラ育成・寿司打・17種のシークレット実績**",
+                "コースごとのオリジナル 24×24 ドット絵キャラクター（6班）を用意し、班の1人あたり平均ポイント（Lv.1〜4）に応じて進化・1位に王冠を付与するチームバトルを実装しました。さらに息抜き用の「寿司打チャレンジ（共通キャラ：すし丸）」や、朝活・季節条件を含む全17種のシークレット実績、班内コンプ時の「★特別覚醒」演出により、楽しみながら続けられる体験に仕上げています。"
+            ],
+
+            SystemArchitecture: [
+                "**クライアント側 WebP 圧縮と決定論的スコア集計**",
+                { images: [
+                    "assets/works/11/system.png"
+                ] },
+                "投稿画像はアップロード前にブラウザ上で長辺 1280px・目標 0.35MB・品質 0.82 の WebP へ自動変換し（WebWorker → 非Worker → Canvas の多段フォールバック）、Supabase Storage（1GB 上限）でも 2,800枚以上を保存可能な効率を実現しました。",
+                "スコア計算は深夜 4:00 JST リセットの論理日付をサーバー側で算出し、有効投稿・ログインボーナス・連続マイルストーンから決定的に集計することで時刻改ざんやキャッシュ不整合を防止しています。全テーブルと Storage に Row Level Security（RLS）を設定し、3タブ構成の管理画面と CSV 一括登録スクリプトによる運用導線も整備しました。"
+            ],
+
+            links: [
+                {
+                    label: "Webアプリ：LIT DEVLOG.",
+                    url: "https://lit-devlog.vercel.app/login"
+                },
+                {
+                    label: "ソースコード：GitHub",
+                    url: "https://github.com/chiroru-taketani/lit-devlog"
+                }
+            ]
+        },
+        link: "work.html?id=project-11"
     }
 ];
